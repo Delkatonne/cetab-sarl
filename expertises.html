@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10291f">
+    <meta name="description" content="CETAB SARL — Cabinet d'Études Tech Agro Building, Porto-Novo, Bénin.">
+    <title>
+      Nos expertises | CETAB SARL
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      // Applique le thème enregistré (ou celui de l'appareil) avant l'affichage, pour éviter un flash.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("cetab-theme"); } catch (e) {}
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="images/logo.jpeg" alt="Logo CETAB">
+        <span>
+          <b>
+            CETAB SARL
+          </b>
+          <small>
+            Cabinet d'Études Tech Agro Building
+          </small>
+        </span>
+      </a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        ☰
+      </button>
+      <nav class="main-nav">
+        <a href="index.html">
+          Accueil
+        </a>
+        <a class="active" href="expertises.html">
+          Expertises
+        </a>
+        <a href="realisations.html">
+          Études & réalisations
+        </a>
+        <a href="equipe.html">
+          Notre équipe
+        </a>
+        <a href="apropos.html">
+          À propos
+        </a>
+        <a href="contact.html">
+          Contact
+        </a>
+      </nav>
+      <label class="language">
+        <span class="sr-only">
+          Langue
+        </span>
+        <select id="language-select" aria-label="Choisir la langue">
+          <option value="fr">
+            FR
+          </option>
+          <option value="en">
+            EN
+          </option>
+          <option value="es">
+            ES
+          </option>
+          <option value="zh">
+            中文
+          </option>
+          <option value="de">
+            DE
+          </option>
+        </select>
+      </label>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">
+      </button>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="section-kicker">
+            NOTRE SAVOIR-FAIRE
+          </div>
+          <h1>
+            Nos domaines
+            <br>
+            <em>
+              d'expertise.
+            </em>
+          </h1>
+          <p>
+            Des compétences complémentaires pour répondre aux enjeux techniques, environnementaux et territoriaux.
+          </p>
+        </div>
+      </section>
+      <section class="container content-section">
+        <div class="section-kicker">
+          PÔLES TECHNIQUES
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card">
+            <span class="detail-number">
+              01
+            </span>
+            <h2>
+              Pôle Ingénierie Agro-Piscicole et Génie Rural
+            </h2>
+            <p>
+              Conception de projets agricoles et piscicoles, études techniques d'Avant-Projet Sommaire (APS) et Détaillé (APD), levés topographiques, métrés et devis (DQE), et suivi-contrôle d'infrastructures rurales et BTP.
+            </p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-number">
+              02
+            </span>
+            <h2>
+              Pôle Environnement, Biodiversité, SIG et Suivi-Évaluation (MEAL)
+            </h2>
+            <p>
+              Réalisation des Études d'Impact Environnemental et Social (EIES/PGES) et audits, études de biodiversité et conservation des écosystèmes, cartographie SIG et télédétection (Sentinel-1/2, Landsat), enquêtes et suivi-évaluation (MEAL).
+            </p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-number">
+              03
+            </span>
+            <h2>
+              Pôle Renforcement de Capacités et Développement des Partenariats
+            </h2>
+            <p>
+              Ingénierie et animation de formations techniques, coaching individuel ou de groupe, veille sur les avis à manifestation d'intérêt (AMI) et appels d'offres, et montage des dossiers de partenariat.
+            </p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-number">
+              04
+            </span>
+            <h2>
+              Pool Technique de Recherche Action Développement et Apporteurs d'Affaires
+            </h2>
+            <p>
+              Mobilisation à la mission de spécialistes de recherche-action (agronomes, halieutes, ingénieurs génie civil, environnementalistes, géomaticiens, socio-économistes, statisticiens) et d'apporteurs d'affaires selon les besoins des contrats remportés.
+            </p>
+          </article>
+        </div>
+        <div class="note-panel">
+          <span>
+            ✦
+          </span>
+          <div>
+            <h3>
+              Une approche pluridisciplinaire
+            </h3>
+            <p>
+              Le CETAB mobilise également un pool technique de recherche-action-développement et des spécialistes selon les besoins des contrats remportés.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer-top">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <img src="images/logo.jpeg" alt="Logo CETAB">
+            <span>
+              <b>
+                CETAB SARL
+              </b>
+              <small>
+                Cabinet d'Études Tech Agro Building
+              </small>
+            </span>
+          </a>
+          <p>
+            Étudier • Conseiller • Innover pour un avenir durable
+          </p>
+        </div>
+        <div>
+          <h3>
+            Coordonnées
+          </h3>
+          <p>
+            Porto-Novo (Dowa / Tokpota Beau Rivage), Bénin
+          </p>
+          <p>
+            <a href="mailto:cetabbj@gmail.com">
+              cetabbj@gmail.com
+            </a>
+          </p>
+          <p>
+            <a href="tel:+2290197627698">
+              +229 01 97 62 76 98
+            </a>
+          </p>
+        </div>
+        <div>
+          <h3>
+            Navigation
+          </h3>
+          <a href="expertises.html">
+            Nos expertises
+          </a>
+          <a href="equipe.html">
+            Notre équipe
+          </a>
+          <a href="contact.html">
+            Nous contacter
+          </a>
+        </div>
+      </div>
+      <div class="copyright">
+        ©
+        <span id="year">
+        </span>
+        CETAB SARL. Tous droits réservés.
+      </div>
+    </footer>
+    <a class="whatsapp" href="https://wa.me/2290197627698" target="_blank" rel="noopener" aria-label="Contacter CETAB sur WhatsApp">
+      ✆
+    </a>
+    <script src="js/translations.js">
+    </script>
+    <script src="js/main.js">
+    </script>
+  </body>
+</html>

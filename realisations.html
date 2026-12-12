@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10291f">
+    <meta name="description" content="CETAB SARL — Cabinet d'Études Tech Agro Building, Porto-Novo, Bénin.">
+    <title>
+      Études et réalisations | CETAB SARL
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      // Applique le thème enregistré (ou celui de l'appareil) avant l'affichage, pour éviter un flash.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("cetab-theme"); } catch (e) {}
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="images/logo.jpeg" alt="Logo CETAB">
+        <span>
+          <b>
+            CETAB SARL
+          </b>
+          <small>
+            Cabinet d'Études Tech Agro Building
+          </small>
+        </span>
+      </a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        ☰
+      </button>
+      <nav class="main-nav">
+        <a href="index.html">
+          Accueil
+        </a>
+        <a href="expertises.html">
+          Expertises
+        </a>
+        <a class="active" href="realisations.html">
+          Études & réalisations
+        </a>
+        <a href="equipe.html">
+          Notre équipe
+        </a>
+        <a href="apropos.html">
+          À propos
+        </a>
+        <a href="contact.html">
+          Contact
+        </a>
+      </nav>
+      <label class="language">
+        <span class="sr-only">
+          Langue
+        </span>
+        <select id="language-select" aria-label="Choisir la langue">
+          <option value="fr">
+            FR
+          </option>
+          <option value="en">
+            EN
+          </option>
+          <option value="es">
+            ES
+          </option>
+          <option value="zh">
+            中文
+          </option>
+          <option value="de">
+            DE
+          </option>
+        </select>
+      </label>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">
+      </button>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="section-kicker">
+            ÉTUDES & INTERVENTIONS
+          </div>
+          <h1>
+            Des missions pensées
+            <br>
+            <em>
+              pour le terrain.
+            </em>
+          </h1>
+          <p>
+            Une démarche d'étude et d'accompagnement adaptée aux besoins des projets et des territoires.
+          </p>
+        </div>
+      </section>
+      <section class="container content-section">
+        <div class="empty-feature">
+          <div class="empty-symbol">
+            ✳
+          </div>
+          <div>
+            <div class="section-kicker">
+              RÉFÉRENCES DU CABINET
+            </div>
+            <h2>
+              Nos études et réalisations
+            </h2>
+            <p>
+              Cette rubrique est conçue pour accueillir les références, missions, études et projets du CETAB. Les fiches détaillées pourront être ajoutées à partir des informations et documents validés par le cabinet.
+            </p>
+            <a class="btn btn-dark" href="contact.html">
+              Demander des informations
+              <span>
+                ↗
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer-top">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <img src="images/logo.jpeg" alt="Logo CETAB">
+            <span>
+              <b>
+                CETAB SARL
+              </b>
+              <small>
+                Cabinet d'Études Tech Agro Building
+              </small>
+            </span>
+          </a>
+          <p>
+            Étudier • Conseiller • Innover pour un avenir durable
+          </p>
+        </div>
+        <div>
+          <h3>
+            Coordonnées
+          </h3>
+          <p>
+            Porto-Novo (Dowa / Tokpota Beau Rivage), Bénin
+          </p>
+          <p>
+            <a href="mailto:cetabbj@gmail.com">
+              cetabbj@gmail.com
+            </a>
+          </p>
+          <p>
+            <a href="tel:+2290197627698">
+              +229 01 97 62 76 98
+            </a>
+          </p>
+        </div>
+        <div>
+          <h3>
+            Navigation
+          </h3>
+          <a href="expertises.html">
+            Nos expertises
+          </a>
+          <a href="equipe.html">
+            Notre équipe
+          </a>
+          <a href="contact.html">
+            Nous contacter
+          </a>
+        </div>
+      </div>
+      <div class="copyright">
+        ©
+        <span id="year">
+        </span>
+        CETAB SARL. Tous droits réservés.
+      </div>
+    </footer>
+    <a class="whatsapp" href="https://wa.me/2290197627698" target="_blank" rel="noopener" aria-label="Contacter CETAB sur WhatsApp">
+      ✆
+    </a>
+    <script src="js/translations.js">
+    </script>
+    <script src="js/main.js">
+    </script>
+  </body>
+</html>

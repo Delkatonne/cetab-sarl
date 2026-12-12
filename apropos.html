@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10291f">
+    <meta name="description" content="CETAB SARL — Cabinet d'Études Tech Agro Building, Porto-Novo, Bénin.">
+    <title>
+      À propos | CETAB SARL
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      // Applique le thème enregistré (ou celui de l'appareil) avant l'affichage, pour éviter un flash.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("cetab-theme"); } catch (e) {}
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="images/logo.jpeg" alt="Logo CETAB">
+        <span>
+          <b>
+            CETAB SARL
+          </b>
+          <small>
+            Cabinet d'Études Tech Agro Building
+          </small>
+        </span>
+      </a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        ☰
+      </button>
+      <nav class="main-nav">
+        <a href="index.html">
+          Accueil
+        </a>
+        <a href="expertises.html">
+          Expertises
+        </a>
+        <a href="realisations.html">
+          Études & réalisations
+        </a>
+        <a href="equipe.html">
+          Notre équipe
+        </a>
+        <a class="active" href="apropos.html">
+          À propos
+        </a>
+        <a href="contact.html">
+          Contact
+        </a>
+      </nav>
+      <label class="language">
+        <span class="sr-only">
+          Langue
+        </span>
+        <select id="language-select" aria-label="Choisir la langue">
+          <option value="fr">
+            FR
+          </option>
+          <option value="en">
+            EN
+          </option>
+          <option value="es">
+            ES
+          </option>
+          <option value="zh">
+            中文
+          </option>
+          <option value="de">
+            DE
+          </option>
+        </select>
+      </label>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">
+      </button>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="section-kicker">
+            À PROPOS DU CABINET
+          </div>
+          <h1>
+            CETAB SARL,
+            <br>
+            <em>
+              étudier, conseiller, innover.
+            </em>
+          </h1>
+          <p>
+            Cabinet d'Études Tech Agro Building — Porto-Novo, Bénin.
+          </p>
+        </div>
+      </section>
+      <section class="container content-section">
+        <div class="about-grid">
+          <div>
+            <div class="section-kicker">
+              IDENTITÉ
+            </div>
+            <h2>
+              Une architecture organisationnelle allégée, réactive et orientée résultats.
+            </h2>
+          </div>
+          <div>
+            <p>
+              Le Cabinet d'Études Tech Agro Building (CETAB) s'organise autour d'une Direction Générale, d'une Direction Technique, d'un Secrétariat Administratif, Juridique et Financier, de trois pôles techniques et d'un pool technique de recherche-action-développement.
+            </p>
+            <p>
+              Les attributions et responsabilités ci-dessous sont reprises du document d'organisation fourni.
+            </p>
+          </div>
+        </div>
+        <div class="org-chart">
+          <div class="org-box main">
+            DIRECTION GÉNÉRALE
+            <small>
+              Directeur Général / Gérant
+            </small>
+          </div>
+          <div class="org-line">
+          </div>
+          <div class="org-box">
+            DIRECTEUR TECHNIQUE
+            <small>
+              Coordination technique et assurance qualité
+            </small>
+          </div>
+          <div class="org-line">
+          </div>
+          <div class="org-box">
+            SECRÉTARIAT ADMINISTRATIF, JURIDIQUE ET FINANCIER
+            <small>
+              Administration, contrats, logistique et comptabilité (Bilingue)
+            </small>
+          </div>
+          <div class="org-line">
+          </div>
+          <div class="org-branches">
+            <div class="org-box">
+              PÔLE INGÉNIERIE AGRO-PISCICOLE & GÉNIE RURAL
+            </div>
+            <div class="org-box">
+              PÔLE ENVIRONNEMENT, BIODIVERSITÉ, SIG & MEAL
+            </div>
+            <div class="org-box">
+              PÔLE RENFORCEMENT DE CAPACITÉS & PARTENARIATS
+            </div>
+          </div>
+          <div class="org-line">
+          </div>
+          <div class="org-box main">
+            POOL TECHNIQUE DE RECHERCHE ACTION DÉVELOPPEMENT
+            <small>
+              Experts spécialisés et apporteurs d'affaires mobilisables à la mission
+            </small>
+          </div>
+        </div>
+        <h2 class="subheading">
+          Attribution des rôles et responsabilités
+        </h2>
+        <div class="responsibility-list">
+          <article>
+            <h3>
+              Direction Générale (Directeur Général / Gérant)
+            </h3>
+            <p>
+              Pilotage stratégique du cabinet, validation finale des études et livrables, représentation institutionnelle, signature des contrats et développement des partenariats en sous-traitance et co-traitance.
+            </p>
+          </article>
+          <article>
+            <h3>
+              Directeur Technique
+            </h3>
+            <p>
+              Coordination opérationnelle des trois pôles techniques, supervision des missions de terrain et des équipes mobilisées, contrôle qualité technique des rapports et respect des délais d’exécution.
+            </p>
+          </article>
+          <article>
+            <h3>
+              Secrétariat Administratif, Juridique et Financier (Bilingue)
+            </h3>
+            <p>
+              Gestion administrative et correspondances officielles, préparation et suivi des contrats (sous-traitance, co-traitance, consultance), organisation logistique des missions, suivi comptable et facturation.
+            </p>
+          </article>
+        </div>
+        <p class="translation-note">
+          L'organigramme graphique est une restitution visuelle du schéma figurant dans le document fourni.
+        </p>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer-top">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <img src="images/logo.jpeg" alt="Logo CETAB">
+            <span>
+              <b>
+                CETAB SARL
+              </b>
+              <small>
+                Cabinet d'Études Tech Agro Building
+              </small>
+            </span>
+          </a>
+          <p>
+            Étudier • Conseiller • Innover pour un avenir durable
+          </p>
+        </div>
+        <div>
+          <h3>
+            Coordonnées
+          </h3>
+          <p>
+            Porto-Novo (Dowa / Tokpota Beau Rivage), Bénin
+          </p>
+          <p>
+            <a href="mailto:cetabbj@gmail.com">
+              cetabbj@gmail.com
+            </a>
+          </p>
+          <p>
+            <a href="tel:+2290197627698">
+              +229 01 97 62 76 98
+            </a>
+          </p>
+        </div>
+        <div>
+          <h3>
+            Navigation
+          </h3>
+          <a href="expertises.html">
+            Nos expertises
+          </a>
+          <a href="equipe.html">
+            Notre équipe
+          </a>
+          <a href="contact.html">
+            Nous contacter
+          </a>
+        </div>
+      </div>
+      <div class="copyright">
+        ©
+        <span id="year">
+        </span>
+        CETAB SARL. Tous droits réservés.
+      </div>
+    </footer>
+    <a class="whatsapp" href="https://wa.me/2290197627698" target="_blank" rel="noopener" aria-label="Contacter CETAB sur WhatsApp">
+      ✆
+    </a>
+    <script src="js/translations.js">
+    </script>
+    <script src="js/main.js">
+    </script>
+  </body>
+</html>
