@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-bs-theme="light">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10291f">
     <meta name="description" content="CETAB SARL — Cabinet d'Études Tech Agro Building, Porto-Novo, Bénin.">
     <title>
@@ -10,188 +10,26 @@
     </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
     <script>
-      // Applique le thème enregistré (ou celui de l'appareil) avant l'affichage, pour éviter un flash.
+      // Applique le thème enregistré avant l'affichage (clair par défaut), pour éviter un flash.
       (function () {
         var saved = null;
         try { saved = localStorage.getItem("cetab-theme"); } catch (e) {}
-        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+        document.documentElement.setAttribute("data-bs-theme", saved || "light");
       })();
     </script>
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="index.html">
-        <img src="images/logo.jpeg" alt="Logo CETAB">
-        <span>
-          <b>
-            CETAB SARL
-          </b>
-          <small>
-            Cabinet d'Études Tech Agro Building
-          </small>
-        </span>
-      </a>
-      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-        ☰
-      </button>
-      <nav class="main-nav">
-        <a href="index.html">
-          Accueil
-        </a>
-        <a href="expertises.html">
-          Expertises
-        </a>
-        <a href="realisations.html">
-          Études & réalisations
-        </a>
-        <a href="equipe.html">
-          Notre équipe
-        </a>
-        <a href="apropos.html">
-          À propos
-        </a>
-        <a class="active" href="contact.html">
-          Contact
-        </a>
-      </nav>
-      <label class="language">
-        <span class="sr-only">
-          Langue
-        </span>
-        <select id="language-select" aria-label="Choisir la langue">
-          <option value="fr">
-            FR
-          </option>
-          <option value="en">
-            EN
-          </option>
-          <option value="es">
-            ES
-          </option>
-          <option value="zh">
-            中文
-          </option>
-          <option value="de">
-            DE
-          </option>
-        </select>
-      </label>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">
-      </button>
-    </header>
-    <main>
-      <section class="page-hero">
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-xl bg-body border-bottom">
         <div class="container">
-          <div class="section-kicker">
-            ÉCHANGEONS
-          </div>
-          <h1>
-            Parlons de votre
-            <br>
-            <em>
-              prochain projet.
-            </em>
-          </h1>
-          <p>
-            Le CETAB est à votre écoute pour vos besoins d'études, de conseil et d'accompagnement technique.
-          </p>
-        </div>
-      </section>
-      <section class="container content-section contact-layout">
-        <div class="contact-info">
-          <div class="section-kicker">
-            NOS COORDONNÉES
-          </div>
-          <h2>
-            Restons en contact.
-          </h2>
-          <div class="contact-item">
-            <span>
-              ✉
-            </span>
-            <div>
-              <small>
-                COURRIEL
-              </small>
-              <a href="mailto:cetabbj@gmail.com">
-                cetabbj@gmail.com
-              </a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <span>
-              ☎
-            </span>
-            <div>
-              <small>
-                WHATSAPP & APPEL DIRECT
-              </small>
-              <a href="tel:+2290197627698">
-                +229 01 97 62 76 98
-              </a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <span>
-              ⌖
-            </span>
-            <div>
-              <small>
-                SIÈGE
-              </small>
-              <p>
-                Porto-Novo (Dowa / Tokpota Beau Rivage), Bénin
-              </p>
-            </div>
-          </div>
-          <a class="btn btn-gold" href="https://wa.me/2290197627698" target="_blank" rel="noopener">
-            Écrire sur WhatsApp ↗
-          </a>
-        </div>
-        <form class="contact-form" id="contact-form">
-          <h2>
-            Envoyer un message
-          </h2>
-          <p>
-            Remplissez les champs ci-dessous : votre application de messagerie s'ouvrira avec le message préparé.
-          </p>
-          <label>
-            Nom complet
-            <input name="name" required="" placeholder="Votre nom">
-          </label>
-          <label>
-            Adresse e-mail
-            <input type="email" name="email" required="" placeholder="vous@exemple.com">
-          </label>
-          <label>
-            Objet
-            <input name="subject" required="" placeholder="Objet de votre demande">
-          </label>
-          <label>
-            Votre message
-            <textarea name="message" rows="5" required="" placeholder="Décrivez brièvement votre besoin..."></textarea>
-          </label>
-          <button class="btn btn-dark" type="submit">
-            Préparer le message
-            <span>
-              ↗
-            </span>
-          </button>
-          <small class="form-status" id="form-status" aria-live="polite">
-          </small>
-        </form>
-      </section>
-    </main>
-    <footer class="footer">
-      <div class="footer-top">
-        <div>
-          <a class="brand footer-brand" href="index.html">
-            <img src="images/logo.jpeg" alt="Logo CETAB">
-            <span>
+          <a class="navbar-brand brand d-flex align-items-center gap-2" href="index.html">
+            <img class="brand-logo" src="images/logo.jpeg" alt="Logo CETAB">
+            <span class="d-flex flex-column lh-sm">
               <b>
                 CETAB SARL
               </b>
@@ -200,53 +38,301 @@
               </small>
             </span>
           </a>
-          <p>
-            Étudier • Conseiller • Innover pour un avenir durable
+          <div class="d-flex align-items-center gap-2 ms-auto ms-xl-0 order-xl-last">
+            <div class="dropdown language-dropdown">
+              <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-inline-flex align-items-center gap-2" id="language-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choisir la langue">
+                <img class="flag" id="language-flag" src="images/flags/fr.svg" alt="" width="20" height="15">
+                <span class="d-none d-sm-inline" id="language-label">
+                  Français
+                </span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2 active" type="button" data-lang="fr">
+                    <img class="flag" src="images/flags/fr.svg" alt="" width="20" height="15">
+                    Français
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="en">
+                    <img class="flag" src="images/flags/gb.svg" alt="" width="20" height="15">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="es">
+                    <img class="flag" src="images/flags/es.svg" alt="" width="20" height="15">
+                    Español
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="zh">
+                    <img class="flag" src="images/flags/cn.svg" alt="" width="20" height="15">
+                    中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="de">
+                    <img class="flag" src="images/flags/de.svg" alt="" width="20" height="15">
+                    Deutsch
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <button class="btn btn-sm btn-outline-secondary theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">
+              <i class="bi bi-moon-stars theme-icon-light" aria-hidden="true"></i>
+              <i class="bi bi-sun theme-icon-dark" aria-hidden="true"></i>
+            </button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Ouvrir le menu">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+          <div class="collapse navbar-collapse" id="main-nav">
+            <ul class="navbar-nav ms-xl-auto mb-2 mb-xl-0 gap-xl-1">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">
+                  Accueil
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="expertises.html">
+                  Expertises
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="realisations.html">
+                  Études & réalisations
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="equipe.html">
+                  Notre équipe
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="apropos.html">
+                  À propos
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="faq.html">
+                  FAQ
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="contact.html" aria-current="page">
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero text-white">
+        <div class="container">
+          <div class="section-kicker">
+            ÉCHANGEONS
+          </div>
+          <h1 class="display-4 fw-bold">
+            Parlons de votre
+            <br>
+            <em>
+              prochain projet.
+            </em>
+          </h1>
+          <p class="lead">
+            Le CETAB est à votre écoute pour vos besoins d'études, de conseil et d'accompagnement technique.
           </p>
         </div>
-        <div>
-          <h3>
-            Coordonnées
-          </h3>
-          <p>
-            Porto-Novo (Dowa / Tokpota Beau Rivage), Bénin
-          </p>
-          <p>
-            <a href="mailto:cetabbj@gmail.com">
-              cetabbj@gmail.com
+      </section>
+      <section class="container py-5">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <div class="section-kicker mb-2">
+              NOS COORDONNÉES
+            </div>
+            <h2 class="h2 fw-bold mb-4">
+              Restons en contact.
+            </h2>
+            <div class="d-flex gap-3 align-items-center mb-4">
+              <div class="icon-box">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+              </div>
+              <div>
+                <small class="contact-label">
+                  COURRIEL
+                </small>
+                <a class="contact-value" href="mailto:cetabbj@gmail.com">
+                  cetabbj@gmail.com
+                </a>
+              </div>
+            </div>
+            <div class="d-flex gap-3 align-items-center mb-4">
+              <div class="icon-box">
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+              </div>
+              <div>
+                <small class="contact-label">
+                  WHATSAPP & APPEL DIRECT
+                </small>
+                <a class="contact-value" href="tel:+2290197627698">
+                  +229 01 97 62 76 98
+                </a>
+              </div>
+            </div>
+            <div class="d-flex gap-3 align-items-center mb-4">
+              <div class="icon-box">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              </div>
+              <div>
+                <small class="contact-label">
+                  SIÈGE
+                </small>
+                <p class="contact-value mb-0">
+                  Porto-Novo (Dowa / Tokpota Beau Rivage), Bénin
+                </p>
+              </div>
+            </div>
+            <a class="btn btn-gold d-inline-flex align-items-center gap-2" href="https://wa.me/2290197627698" target="_blank" rel="noopener">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i>
+              Écrire sur WhatsApp
             </a>
-          </p>
-          <p>
-            <a href="tel:+2290197627698">
-              +229 01 97 62 76 98
+          </div>
+          <div class="col-lg-7">
+            <form class="contact-form p-4 p-md-5" id="contact-form">
+              <h2 class="h4 fw-bold">
+                Envoyer un message
+              </h2>
+              <p class="small text-secondary">
+                Remplissez les champs ci-dessous : votre application de messagerie s'ouvrira avec le message préparé.
+              </p>
+              <div class="mb-3">
+                <label class="form-label small fw-bold" for="c-name">
+                  Nom complet
+                </label>
+                <input class="form-control" id="c-name" name="name" required="" placeholder="Votre nom">
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold" for="c-email">
+                  Adresse e-mail
+                </label>
+                <input class="form-control" id="c-email" type="email" name="email" required="" placeholder="vous@exemple.com">
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold" for="c-subject">
+                  Objet
+                </label>
+                <input class="form-control" id="c-subject" name="subject" required="" placeholder="Objet de votre demande">
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold" for="c-message">
+                  Votre message
+                </label>
+                <textarea class="form-control" id="c-message" name="message" rows="5" required="" placeholder="Décrivez brièvement votre besoin..."></textarea>
+              </div>
+              <button class="btn btn-brand d-inline-flex align-items-center gap-2" type="submit">
+                Préparer le message
+                <i class="bi bi-send" aria-hidden="true"></i>
+              </button>
+              <small class="form-status d-block mt-3 text-secondary" id="form-status" aria-live="polite">
+              </small>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" data-bs-theme="dark">
+      <div class="container py-5">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <a class="brand d-flex align-items-center gap-2 mb-3" href="index.html">
+              <img class="brand-logo" src="images/logo.jpeg" alt="Logo CETAB">
+              <span class="d-flex flex-column lh-sm">
+                <b>
+                  CETAB SARL
+                </b>
+                <small>
+                  Cabinet d'Études Tech Agro Building
+                </small>
+              </span>
             </a>
-          </p>
+            <p class="footer-text">
+              Étudier • Conseiller • Innover pour un avenir durable
+            </p>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <h3 class="footer-title">
+              Coordonnées
+            </h3>
+            <ul class="list-unstyled footer-list">
+              <li>
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                <span>
+                  Porto-Novo (Dowa / Tokpota Beau Rivage), Bénin
+                </span>
+              </li>
+              <li>
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <a href="mailto:cetabbj@gmail.com">
+                  cetabbj@gmail.com
+                </a>
+              </li>
+              <li>
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <a href="tel:+2290197627698">
+                  +229 01 97 62 76 98
+                </a>
+              </li>
+              <li>
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <a href="https://wa.me/2290197627698" target="_blank" rel="noopener">
+                  WhatsApp
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <h3 class="footer-title">
+              Navigation
+            </h3>
+            <ul class="list-unstyled footer-list">
+              <li>
+                <a href="expertises.html">
+                  Nos expertises
+                </a>
+              </li>
+              <li>
+                <a href="equipe.html">
+                  Notre équipe
+                </a>
+              </li>
+              <li>
+                <a href="faq.html">
+                  Questions fréquentes
+                </a>
+              </li>
+              <li>
+                <a href="contact.html">
+                  Nous contacter
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>
-            Navigation
-          </h3>
-          <a href="expertises.html">
-            Nos expertises
-          </a>
-          <a href="equipe.html">
-            Notre équipe
-          </a>
-          <a href="contact.html">
-            Nous contacter
-          </a>
+        <div class="copyright mt-4 pt-3">
+          ©
+          <span id="year"></span>
+          CETAB SARL. Tous droits réservés.
         </div>
-      </div>
-      <div class="copyright">
-        ©
-        <span id="year">
-        </span>
-        CETAB SARL. Tous droits réservés.
       </div>
     </footer>
-    <a class="whatsapp" href="https://wa.me/2290197627698" target="_blank" rel="noopener" aria-label="Contacter CETAB sur WhatsApp">
-      ✆
+    <a class="whatsapp-float" href="https://wa.me/2290197627698" target="_blank" rel="noopener" aria-label="Contacter CETAB sur WhatsApp">
+      <i class="bi bi-whatsapp" aria-hidden="true"></i>
     </a>
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js">
+    </script>
     <script src="js/translations.js">
     </script>
     <script src="js/main.js">

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-bs-theme="light">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10291f">
     <meta name="description" content="CETAB SARL — Cabinet d'Études Tech Agro Building, Porto-Novo, Bénin.">
     <title>
@@ -10,128 +10,26 @@
     </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
     <script>
-      // Applique le thème enregistré (ou celui de l'appareil) avant l'affichage, pour éviter un flash.
+      // Applique le thème enregistré avant l'affichage (clair par défaut), pour éviter un flash.
       (function () {
         var saved = null;
         try { saved = localStorage.getItem("cetab-theme"); } catch (e) {}
-        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+        document.documentElement.setAttribute("data-bs-theme", saved || "light");
       })();
     </script>
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="index.html">
-        <img src="images/logo.jpeg" alt="Logo CETAB">
-        <span>
-          <b>
-            CETAB SARL
-          </b>
-          <small>
-            Cabinet d'Études Tech Agro Building
-          </small>
-        </span>
-      </a>
-      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-        ☰
-      </button>
-      <nav class="main-nav">
-        <a href="index.html">
-          Accueil
-        </a>
-        <a href="expertises.html">
-          Expertises
-        </a>
-        <a class="active" href="realisations.html">
-          Études & réalisations
-        </a>
-        <a href="equipe.html">
-          Notre équipe
-        </a>
-        <a href="apropos.html">
-          À propos
-        </a>
-        <a href="contact.html">
-          Contact
-        </a>
-      </nav>
-      <label class="language">
-        <span class="sr-only">
-          Langue
-        </span>
-        <select id="language-select" aria-label="Choisir la langue">
-          <option value="fr">
-            FR
-          </option>
-          <option value="en">
-            EN
-          </option>
-          <option value="es">
-            ES
-          </option>
-          <option value="zh">
-            中文
-          </option>
-          <option value="de">
-            DE
-          </option>
-        </select>
-      </label>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">
-      </button>
-    </header>
-    <main>
-      <section class="page-hero">
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-xl bg-body border-bottom">
         <div class="container">
-          <div class="section-kicker">
-            ÉTUDES & INTERVENTIONS
-          </div>
-          <h1>
-            Des missions pensées
-            <br>
-            <em>
-              pour le terrain.
-            </em>
-          </h1>
-          <p>
-            Une démarche d'étude et d'accompagnement adaptée aux besoins des projets et des territoires.
-          </p>
-        </div>
-      </section>
-      <section class="container content-section">
-        <div class="empty-feature">
-          <div class="empty-symbol">
-            ✳
-          </div>
-          <div>
-            <div class="section-kicker">
-              RÉFÉRENCES DU CABINET
-            </div>
-            <h2>
-              Nos études et réalisations
-            </h2>
-            <p>
-              Cette rubrique est conçue pour accueillir les références, missions, études et projets du CETAB. Les fiches détaillées pourront être ajoutées à partir des informations et documents validés par le cabinet.
-            </p>
-            <a class="btn btn-dark" href="contact.html">
-              Demander des informations
-              <span>
-                ↗
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="footer">
-      <div class="footer-top">
-        <div>
-          <a class="brand footer-brand" href="index.html">
-            <img src="images/logo.jpeg" alt="Logo CETAB">
-            <span>
+          <a class="navbar-brand brand d-flex align-items-center gap-2" href="index.html">
+            <img class="brand-logo" src="images/logo.jpeg" alt="Logo CETAB">
+            <span class="d-flex flex-column lh-sm">
               <b>
                 CETAB SARL
               </b>
@@ -140,54 +38,251 @@
               </small>
             </span>
           </a>
-          <p>
-            Étudier • Conseiller • Innover pour un avenir durable
+          <div class="d-flex align-items-center gap-2 ms-auto ms-xl-0 order-xl-last">
+            <div class="dropdown language-dropdown">
+              <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-inline-flex align-items-center gap-2" id="language-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choisir la langue">
+                <img class="flag" id="language-flag" src="images/flags/fr.svg" alt="" width="20" height="15">
+                <span class="d-none d-sm-inline" id="language-label">
+                  Français
+                </span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2 active" type="button" data-lang="fr">
+                    <img class="flag" src="images/flags/fr.svg" alt="" width="20" height="15">
+                    Français
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="en">
+                    <img class="flag" src="images/flags/gb.svg" alt="" width="20" height="15">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="es">
+                    <img class="flag" src="images/flags/es.svg" alt="" width="20" height="15">
+                    Español
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="zh">
+                    <img class="flag" src="images/flags/cn.svg" alt="" width="20" height="15">
+                    中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="de">
+                    <img class="flag" src="images/flags/de.svg" alt="" width="20" height="15">
+                    Deutsch
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <button class="btn btn-sm btn-outline-secondary theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">
+              <i class="bi bi-moon-stars theme-icon-light" aria-hidden="true"></i>
+              <i class="bi bi-sun theme-icon-dark" aria-hidden="true"></i>
+            </button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Ouvrir le menu">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+          <div class="collapse navbar-collapse" id="main-nav">
+            <ul class="navbar-nav ms-xl-auto mb-2 mb-xl-0 gap-xl-1">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">
+                  Accueil
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="expertises.html">
+                  Expertises
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="realisations.html" aria-current="page">
+                  Études & réalisations
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="equipe.html">
+                  Notre équipe
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="apropos.html">
+                  À propos
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="faq.html">
+                  FAQ
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero text-white">
+        <div class="container">
+          <div class="section-kicker">
+            ÉTUDES & INTERVENTIONS
+          </div>
+          <h1 class="display-4 fw-bold">
+            Des missions pensées
+            <br>
+            <em>
+              pour le terrain.
+            </em>
+          </h1>
+          <p class="lead">
+            Une démarche d'étude et d'accompagnement adaptée aux besoins des projets et des territoires.
           </p>
         </div>
-        <div>
-          <h3>
-            Coordonnées
-          </h3>
-          <p>
-            Porto-Novo (Dowa / Tokpota Beau Rivage), Bénin
-          </p>
-          <p>
-            <a href="mailto:cetabbj@gmail.com">
-              cetabbj@gmail.com
+      </section>
+      <section class="container py-5">
+        <ul class="nav nav-pills project-tabs mb-4" id="project-tabs" hidden="">
+          <li class="nav-item">
+            <button class="nav-link active d-inline-flex align-items-center gap-2" type="button" data-filter="done">
+              <i class="bi bi-check2-circle" aria-hidden="true"></i>
+              Projets réalisés
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link d-inline-flex align-items-center gap-2" type="button" data-filter="upcoming">
+              <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+              Projets à venir
+            </button>
+          </li>
+        </ul>
+        <div class="row g-4" id="project-list"></div>
+        <p class="text-secondary" id="project-none" hidden="">
+          Aucun projet à afficher pour le moment.
+        </p>
+        <div class="empty-feature row g-4 align-items-center p-4 p-md-5 mx-0" id="projects-empty">
+          <div class="col-md-auto text-center">
+            <div class="empty-symbol">
+              <i class="bi bi-folder2-open" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="col-md">
+            <div class="section-kicker mb-2">
+              RÉFÉRENCES DU CABINET
+            </div>
+            <h2 class="h3 fw-bold">
+              Nos études et réalisations
+            </h2>
+            <p class="text-secondary">
+              Cette rubrique est conçue pour accueillir les références, missions, études et projets du CETAB. Les fiches détaillées pourront être ajoutées à partir des informations et documents validés par le cabinet.
+            </p>
+            <a class="btn btn-brand d-inline-flex align-items-center gap-2" href="contact.html">
+              Demander des informations
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
             </a>
-          </p>
-          <p>
-            <a href="tel:+2290197627698">
-              +229 01 97 62 76 98
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" data-bs-theme="dark">
+      <div class="container py-5">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <a class="brand d-flex align-items-center gap-2 mb-3" href="index.html">
+              <img class="brand-logo" src="images/logo.jpeg" alt="Logo CETAB">
+              <span class="d-flex flex-column lh-sm">
+                <b>
+                  CETAB SARL
+                </b>
+                <small>
+                  Cabinet d'Études Tech Agro Building
+                </small>
+              </span>
             </a>
-          </p>
+            <p class="footer-text">
+              Étudier • Conseiller • Innover pour un avenir durable
+            </p>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <h3 class="footer-title">
+              Coordonnées
+            </h3>
+            <ul class="list-unstyled footer-list">
+              <li>
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                <span>
+                  Porto-Novo (Dowa / Tokpota Beau Rivage), Bénin
+                </span>
+              </li>
+              <li>
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <a href="mailto:cetabbj@gmail.com">
+                  cetabbj@gmail.com
+                </a>
+              </li>
+              <li>
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <a href="tel:+2290197627698">
+                  +229 01 97 62 76 98
+                </a>
+              </li>
+              <li>
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <a href="https://wa.me/2290197627698" target="_blank" rel="noopener">
+                  WhatsApp
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <h3 class="footer-title">
+              Navigation
+            </h3>
+            <ul class="list-unstyled footer-list">
+              <li>
+                <a href="expertises.html">
+                  Nos expertises
+                </a>
+              </li>
+              <li>
+                <a href="equipe.html">
+                  Notre équipe
+                </a>
+              </li>
+              <li>
+                <a href="faq.html">
+                  Questions fréquentes
+                </a>
+              </li>
+              <li>
+                <a href="contact.html">
+                  Nous contacter
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>
-            Navigation
-          </h3>
-          <a href="expertises.html">
-            Nos expertises
-          </a>
-          <a href="equipe.html">
-            Notre équipe
-          </a>
-          <a href="contact.html">
-            Nous contacter
-          </a>
+        <div class="copyright mt-4 pt-3">
+          ©
+          <span id="year"></span>
+          CETAB SARL. Tous droits réservés.
         </div>
-      </div>
-      <div class="copyright">
-        ©
-        <span id="year">
-        </span>
-        CETAB SARL. Tous droits réservés.
       </div>
     </footer>
-    <a class="whatsapp" href="https://wa.me/2290197627698" target="_blank" rel="noopener" aria-label="Contacter CETAB sur WhatsApp">
-      ✆
+    <a class="whatsapp-float" href="https://wa.me/2290197627698" target="_blank" rel="noopener" aria-label="Contacter CETAB sur WhatsApp">
+      <i class="bi bi-whatsapp" aria-hidden="true"></i>
     </a>
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js">
+    </script>
     <script src="js/translations.js">
+    </script>
+    <script src="js/projects.js">
     </script>
     <script src="js/main.js">
     </script>

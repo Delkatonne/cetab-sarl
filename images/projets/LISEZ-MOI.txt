@@ -1,0 +1,1 @@
+Déposez ici les photos des projets (JPG ou PNG, de préférence 1200 x 800 px, moins de 300 Ko).\nPuis indiquez leur chemin dans js/projects.js, par exemple : image: 'images/projets/ma-photo.jpg'\n

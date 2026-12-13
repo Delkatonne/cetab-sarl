@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10291f">
+    <meta name="description" content="CETAB SARL — Cabinet d'Études Tech Agro Building, Porto-Novo, Bénin.">
+    <title>
+      FAQ | CETAB SARL
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <script>
+      // Applique le thème enregistré avant l'affichage (clair par défaut), pour éviter un flash.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("cetab-theme"); } catch (e) {}
+        document.documentElement.setAttribute("data-bs-theme", saved || "light");
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand brand d-flex align-items-center gap-2" href="index.html">
+            <img class="brand-logo" src="images/logo.jpeg" alt="Logo CETAB">
+            <span class="d-flex flex-column lh-sm">
+              <b>
+                CETAB SARL
+              </b>
+              <small>
+                Cabinet d'Études Tech Agro Building
+              </small>
+            </span>
+          </a>
+          <div class="d-flex align-items-center gap-2 ms-auto ms-xl-0 order-xl-last">
+            <div class="dropdown language-dropdown">
+              <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-inline-flex align-items-center gap-2" id="language-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choisir la langue">
+                <img class="flag" id="language-flag" src="images/flags/fr.svg" alt="" width="20" height="15">
+                <span class="d-none d-sm-inline" id="language-label">
+                  Français
+                </span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2 active" type="button" data-lang="fr">
+                    <img class="flag" src="images/flags/fr.svg" alt="" width="20" height="15">
+                    Français
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="en">
+                    <img class="flag" src="images/flags/gb.svg" alt="" width="20" height="15">
+                    English
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="es">
+                    <img class="flag" src="images/flags/es.svg" alt="" width="20" height="15">
+                    Español
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="zh">
+                    <img class="flag" src="images/flags/cn.svg" alt="" width="20" height="15">
+                    中文
+                  </button>
+                </li>
+                <li>
+                  <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="de">
+                    <img class="flag" src="images/flags/de.svg" alt="" width="20" height="15">
+                    Deutsch
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <button class="btn btn-sm btn-outline-secondary theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">
+              <i class="bi bi-moon-stars theme-icon-light" aria-hidden="true"></i>
+              <i class="bi bi-sun theme-icon-dark" aria-hidden="true"></i>
+            </button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Ouvrir le menu">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+          <div class="collapse navbar-collapse" id="main-nav">
+            <ul class="navbar-nav ms-xl-auto mb-2 mb-xl-0 gap-xl-1">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">
+                  Accueil
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="expertises.html">
+                  Expertises
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="realisations.html">
+                  Études & réalisations
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="equipe.html">
+                  Notre équipe
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="apropos.html">
+                  À propos
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="faq.html" aria-current="page">
+                  FAQ
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero text-white">
+        <div class="container">
+          <div class="section-kicker">
+            QUESTIONS FRÉQUENTES
+          </div>
+          <h1 class="display-4 fw-bold">
+            Vos questions,
+            <br>
+            <em>
+              nos réponses.
+            </em>
+          </h1>
+          <p class="lead">
+            Les réponses aux questions les plus courantes sur le cabinet et ses services.
+          </p>
+        </div>
+      </section>
+      <section class="container py-5">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="accordion" id="faq-list">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">
+                    Qu'est-ce que CETAB SARL ?
+                  </button>
+                </h3>
+                <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq-list">
+                  <div class="accordion-body">
+                    CETAB SARL — Cabinet d'Études Tech Agro Building — est un cabinet pluridisciplinaire d'études, de conseil et d'ingénierie basé à Porto-Novo, au Bénin.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">
+                    Quels sont vos domaines d'expertise ?
+                  </button>
+                </h3>
+                <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq-list">
+                  <div class="accordion-body">
+                    Le cabinet intervient en ingénierie agro-piscicole et génie rural, en environnement, biodiversité, SIG et suivi-évaluation (MEAL), ainsi qu'en renforcement de capacités et développement de partenariats.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">
+                    Quels types d'études réalisez-vous ?
+                  </button>
+                </h3>
+                <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq-list">
+                  <div class="accordion-body">
+                    Des études techniques d'avant-projet sommaire (APS) et détaillé (APD), des études d'impact environnemental et social (EIES/PGES) et des audits, des études de biodiversité, de la cartographie SIG et de la télédétection, ainsi que des enquêtes et du suivi-évaluation.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4" aria-expanded="false" aria-controls="faq-4">
+                    Proposez-vous des formations ?
+                  </button>
+                </h3>
+                <div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faq-list">
+                  <div class="accordion-body">
+                    Oui. Le pôle Renforcement de Capacités et Développement des Partenariats conçoit et anime des formations techniques et propose du coaching individuel ou de groupe.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-5" aria-expanded="false" aria-controls="faq-5">
+                    Mobilisez-vous des experts externes ?
+                  </button>
+                </h3>
+                <div id="faq-5" class="accordion-collapse collapse" data-bs-parent="#faq-list">
+                  <div class="accordion-body">
+                    Oui. Selon les besoins des contrats remportés, le CETAB mobilise un pool technique de recherche-action-développement : agronomes, halieutes, ingénieurs génie civil, environnementalistes, géomaticiens, socio-économistes, statisticiens et apporteurs d'affaires.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-6" aria-expanded="false" aria-controls="faq-6">
+                    Où se trouve le cabinet ?
+                  </button>
+                </h3>
+                <div id="faq-6" class="accordion-collapse collapse" data-bs-parent="#faq-list">
+                  <div class="accordion-body">
+                    Le cabinet est basé à Porto-Novo (Dowa / Tokpota Beau Rivage), au Bénin.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-7" aria-expanded="false" aria-controls="faq-7">
+                    Comment contacter le CETAB ?
+                  </button>
+                </h3>
+                <div id="faq-7" class="accordion-collapse collapse" data-bs-parent="#faq-list">
+                  <div class="accordion-body">
+                    Par courriel à cetabbj@gmail.com, par WhatsApp ou appel direct au +229 01 97 62 76 98, ou grâce au formulaire de la page Contact.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-8" aria-expanded="false" aria-controls="faq-8">
+                    Comment demander une étude ou un accompagnement ?
+                  </button>
+                </h3>
+                <div id="faq-8" class="accordion-collapse collapse" data-bs-parent="#faq-list">
+                  <div class="accordion-body">
+                    Décrivez brièvement votre besoin dans le formulaire de la page Contact, ou écrivez-nous directement par courriel ou WhatsApp : le CETAB est à votre écoute pour vos besoins d'études, de conseil et d'accompagnement technique.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-9" aria-expanded="false" aria-controls="faq-9">
+                    Dans quelles langues le site est-il disponible ?
+                  </button>
+                </h3>
+                <div id="faq-9" class="accordion-collapse collapse" data-bs-parent="#faq-list">
+                  <div class="accordion-body">
+                    Le site est disponible en français, anglais, espagnol, chinois et allemand. Le secrétariat du cabinet est bilingue.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-cta d-flex flex-wrap justify-content-between align-items-center gap-3 mt-5 p-4">
+              <div class="d-flex align-items-center gap-3">
+                <div class="icon-box">
+                  <i class="bi bi-question-circle" aria-hidden="true"></i>
+                </div>
+                <h2 class="h5 mb-0">
+                  Vous n'avez pas trouvé votre réponse ?
+                </h2>
+              </div>
+              <a class="btn btn-brand d-inline-flex align-items-center gap-2" href="contact.html">
+                Contacter le CETAB
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" data-bs-theme="dark">
+      <div class="container py-5">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <a class="brand d-flex align-items-center gap-2 mb-3" href="index.html">
+              <img class="brand-logo" src="images/logo.jpeg" alt="Logo CETAB">
+              <span class="d-flex flex-column lh-sm">
+                <b>
+                  CETAB SARL
+                </b>
+                <small>
+                  Cabinet d'Études Tech Agro Building
+                </small>
+              </span>
+            </a>
+            <p class="footer-text">
+              Étudier • Conseiller • Innover pour un avenir durable
+            </p>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <h3 class="footer-title">
+              Coordonnées
+            </h3>
+            <ul class="list-unstyled footer-list">
+              <li>
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                <span>
+                  Porto-Novo (Dowa / Tokpota Beau Rivage), Bénin
+                </span>
+              </li>
+              <li>
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <a href="mailto:cetabbj@gmail.com">
+                  cetabbj@gmail.com
+                </a>
+              </li>
+              <li>
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <a href="tel:+2290197627698">
+                  +229 01 97 62 76 98
+                </a>
+              </li>
+              <li>
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <a href="https://wa.me/2290197627698" target="_blank" rel="noopener">
+                  WhatsApp
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <h3 class="footer-title">
+              Navigation
+            </h3>
+            <ul class="list-unstyled footer-list">
+              <li>
+                <a href="expertises.html">
+                  Nos expertises
+                </a>
+              </li>
+              <li>
+                <a href="equipe.html">
+                  Notre équipe
+                </a>
+              </li>
+              <li>
+                <a href="faq.html">
+                  Questions fréquentes
+                </a>
+              </li>
+              <li>
+                <a href="contact.html">
+                  Nous contacter
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright mt-4 pt-3">
+          ©
+          <span id="year"></span>
+          CETAB SARL. Tous droits réservés.
+        </div>
+      </div>
+    </footer>
+    <a class="whatsapp-float" href="https://wa.me/2290197627698" target="_blank" rel="noopener" aria-label="Contacter CETAB sur WhatsApp">
+      <i class="bi bi-whatsapp" aria-hidden="true"></i>
+    </a>
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js">
+    </script>
+    <script src="js/translations.js">
+    </script>
+    <script src="js/main.js">
+    </script>
+  </body>
+</html>
