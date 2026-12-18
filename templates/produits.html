@@ -1,0 +1,954 @@
+{% extends "base.html" %}
+
+{% block title %}Produits - HITNA{% endblock %}
+{% block page_title %}<i class="bi bi-box-seam"></i> Gestion des produits{% endblock %}
+{% block page_subtitle %}Ajoutez, modifiez ou supprimez vos produits{% endblock %}
+
+{% block content %}
+<style>
+    /* ── Formulaire ajout ───────────────────── */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #1e3c72;
+        margin-bottom: 6px;
+        font-size: 13px;
+    }
+    .form-group input, .form-group select {
+        width: 100%;
+        padding: 10px 14px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        box-sizing: border-box;
+        transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+        outline: none;
+        border-color: #1e3c72;
+    }
+
+    /* ── Barre de recherche ──────────────────── */
+    .search-bar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        background: #f8f9fa;
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 1px solid #e0e0e0;
+    }
+    .search-bar input {
+        flex: 1;
+        min-width: 200px;
+        padding: 10px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+    }
+    .search-bar input:focus {
+        outline: none;
+        border-color: #2a5298;
+        box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+    }
+    .search-bar .search-icon {
+        font-size: 20px;
+        color: #666;
+    }
+    .search-bar .clear-search {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 13px;
+        display: none;
+    }
+    .search-bar .clear-search.visible {
+        display: inline-block;
+    }
+    .search-bar .result-count {
+        font-size: 13px;
+        color: #666;
+        font-weight: 600;
+        min-width: 80px;
+        text-align: right;
+    }
+
+    /* ── Barre d'actions multiple ───────────── */
+    .bulk-actions-bar {
+        display: none;
+        align-items: center;
+        gap: 12px;
+        background: #fff3cd;
+        border: 1px solid #ffc107;
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+    .bulk-actions-bar.visible {
+        display: flex;
+    }
+    .bulk-count {
+        font-weight: 700;
+        color: #856404;
+        font-size: 14px;
+    }
+    .btn-bulk-delete {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .btn-bulk-delete:hover { background: #c82333; }
+    .btn-bulk-cancel {
+        background: #6c757d;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    /* ── Tableau desktop ────────────────────── */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+    }
+    .table-header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .btn-select-all {
+        background: #1e3c72;
+        color: white;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Checkbox custom */
+    .checkbox-cell {
+        width: 40px;
+        text-align: center;
+    }
+    input[type="checkbox"].product-checkbox {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #dc3545;
+    }
+    input[type="checkbox"]#select-all-cb {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #1e3c72;
+    }
+
+    /* Ligne sélectionnée */
+    tr.selected-row {
+        background: #fff3cd !important;
+    }
+
+    /* Produit masqué par la recherche */
+    .produit-hidden {
+        display: none !important;
+    }
+
+    /* ── Cartes mobiles ─────────────────────── */
+    @media (max-width: 768px) {
+        .produits-table-desktop { display: none; }
+        .produits-cards-mobile  { display: flex; flex-direction: column; gap: 12px; }
+
+        .produit-card {
+            background: white;
+            border-radius: 12px;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            box-sizing: border-box;
+            width: 100%;
+            transition: border-color 0.2s;
+        }
+        .produit-card.selected-card {
+            border-color: #ffc107;
+            background: #fffdf0;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .card-nom {
+            font-weight: 700;
+            font-size: 15px;
+            color: #1e3c72;
+            flex: 1;
+        }
+        .card-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        .card-row label { color: #666; }
+        .card-row span  { font-weight: 600; }
+        .card-input {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 13px;
+            box-sizing: border-box;
+            margin-bottom: 6px;
+        }
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .card-btn-save {
+            flex: 1;
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 9px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .card-btn-delete {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+    }
+    @media (min-width: 769px) {
+        .produits-table-desktop { display: block; }
+        .produits-cards-mobile  { display: none; }
+    }
+
+    /* Badge stock */
+    .badge-stock-ok  { color: #28a745; font-weight: 700; }
+    .badge-stock-bas { color: #dc3545; font-weight: 700; }
+    
+    /* Unité badge */
+    .unite-badge {
+        display: inline-block;
+        background: #e9ecef;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 11px;
+        color: #495057;
+        margin-left: 5px;
+    }
+
+    /* Animation de la barre de recherche */
+    .search-bar {
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .search-bar:focus-within {
+        border-color: #2a5298;
+        box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+    }
+</style>
+
+<!-- ══ OUTILS CATALOGUE ═════════════════════════════════════ -->
+<div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+    <a href="/admin/produits/import" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:#28a745;color:#fff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;"><i class="bi bi-file-earmark-spreadsheet"></i> Importer depuis Excel</a>
+    <a href="/admin/produits/etiquettes" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:#1e3c72;color:#fff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;"><i class="bi bi-upc-scan"></i> Étiquettes et codes-barres</a>
+    <a href="/admin/produits/balance" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:#0d47a1;color:#fff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;"><i class="bi bi-speedometer2"></i> Réglages balance</a>
+    <a href="/admin/produits/export?format=excel&filtre={{ filtre_actuel }}{% if rupture_only %}&rupture=1{% endif %}" title="Exporte la liste affichée" onclick="return ouvrirExport(this, 'Excel');" style="background:#217346;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;color:#fff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;"><i class="bi bi-file-earmark-excel"></i> Exporter en Excel</a>
+    <a href="/admin/produits/export?format=pdf&filtre={{ filtre_actuel }}{% if rupture_only %}&rupture=1{% endif %}" title="Exporte la liste affichée" onclick="return ouvrirExport(this, 'PDF');" style="background:#c0392b;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;color:#fff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;"><i class="bi bi-file-earmark-pdf"></i> Exporter en PDF</a>
+</div>
+
+<dialog id="dlg-export" style="border:0; border-radius:14px; padding:22px 24px; max-width:440px; width:92%; background:#fff; color:#222; box-shadow:0 10px 40px rgba(0,0,0,.35);">
+    <h3 style="margin:0 0 6px;"><i class="bi bi-download"></i> Exporter en <span id="exp-format"></span></h3>
+    <p style="margin:0 0 12px; color:#555; font-size:14px;">Que voulez-vous inclure dans le fichier ?</p>
+    <label style="display:block; padding:9px 4px; cursor:pointer;"><input type="radio" name="exp-contenu" value="noms"> <strong>Les noms des produits</strong> seulement</label>
+    <label style="display:block; padding:9px 4px; cursor:pointer;"><input type="radio" name="exp-contenu" value="vente"> Les produits avec leur <strong>prix de vente</strong></label>
+    {% if peut_prix_achat %}<label style="display:block; padding:9px 4px; cursor:pointer;"><input type="radio" name="exp-contenu" value="achat"> Les produits avec <strong>prix de vente et prix d'achat</strong> (et marge)</label>{% endif %}
+    <label style="display:block; padding:9px 4px; cursor:pointer;"><input type="radio" name="exp-contenu" value="complet" checked> <strong>Tout</strong> : stock, catégories, codes{% if peut_prix_achat %}, prix d'achat{% endif %}…</label>
+    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+        <button type="button" onclick="document.getElementById('dlg-export').close()" style="padding:10px 16px; border:0; border-radius:8px; background:#6c757d; color:#fff; font-weight:600; cursor:pointer;">Annuler</button>
+        <button type="button" id="exp-go" style="padding:10px 18px; border:0; border-radius:8px; background:#1e3c72; color:#fff; font-weight:600; cursor:pointer;"><i class="bi bi-check-lg"></i> Exporter</button>
+    </div>
+</dialog>
+<script>
+    function ouvrirExport(lien, format) {
+        var dlg = document.getElementById('dlg-export');
+        if (!dlg || typeof dlg.showModal !== 'function') { return true; }      // vieux navigateur : export complet habituel
+        document.getElementById('exp-format').textContent = format;
+        document.getElementById('exp-go').onclick = function () {
+            var choix = document.querySelector('input[name=exp-contenu]:checked');
+            dlg.close();
+            window.location.href = lien.getAttribute('href') + '&contenu=' + encodeURIComponent(choix ? choix.value : 'complet');
+        };
+        dlg.showModal();
+        return false;
+    }
+</script>
+
+<!-- ══ SECTION AJOUT ════════════════════════════════════════ -->
+<div class="card">
+    <h2 class="card-title"><i class="bi bi-plus-lg"></i> Ajouter un produit</h2>
+    <form method="post" action="/admin/produits/ajouter">
+        <div class="form-grid">
+            <div class="form-group">
+                <label><i class="bi bi-box-seam"></i> Nom du produit</label>
+                <input type="text" name="nom" placeholder="Ex: Jus de bissap" required>
+            </div>
+            <div class="form-group">
+                <label><i class="bi bi-cash-coin"></i> Prix de vente (FCFA)</label>
+                <input type="number" name="prix" placeholder="Ex: 500" min="0" required>
+            </div>
+{% if peut_prix_achat %}            <div class="form-group">
+                <label><i class="bi bi-bag-check"></i> Prix d'achat d'UNE unité de vente (FCFA)</label>
+                <input type="number" name="prix_achat" id="ajout-prix-achat" placeholder="Ex: 333,33 (pack de 2000 ÷ 6)" min="0" step="0.01">
+                <small id="ajout-benefice" style="color:#666;font-size:12px;"></small>
+            </div>{% endif %}
+            <div class="form-group">
+                <label><i class="bi bi-bar-chart-line"></i> Stock initial</label>
+                <input type="number" name="stock" placeholder="Ex: 20" min="0" step="0.01" value="0">
+            </div>
+            <div class="form-group">
+                <label><i class="bi bi-exclamation-triangle-fill"></i> Stock minimum (alerte)</label>
+                <input type="number" name="stock_min" placeholder="Ex: 5" min="0" value="5">
+            </div>
+            <div class="form-group">
+                <label><i class="bi bi-box-seam"></i><i class="bi bi-calculator"></i> Vente en fraction</label>
+                <label style="display:flex; align-items:center; gap:8px; font-weight:normal; padding-top:8px;">
+                    <input type="checkbox" name="vente_fractionnable" style="width:18px; height:18px;">
+                    Autoriser la vente en 1/2, 1/4... (ex: carton, pack)
+                </label>
+            </div>
+            <div class="form-group">
+                <label><i class="bi bi-speedometer2"></i> Produit au poids / prix variable</label>
+                <label style="display:flex; align-items:center; gap:8px; font-weight:normal; padding-top:8px;">
+                    <input type="checkbox" name="vendu_au_poids" style="width:18px; height:18px;">
+                    Vendu au poids (fruits, viande, poisson, riz au kilo) — le prix ci-dessus est le prix d'un kilo
+                </label>
+                <label style="display:flex; align-items:center; gap:8px; font-weight:normal; padding-top:8px;">
+                    <input type="checkbox" name="prix_variable" style="width:18px; height:18px;">
+                    Prix variable : le caissier peut modifier le prix au moment de la vente
+                </label>
+                <input type="text" name="code_balance" inputmode="numeric" placeholder="Code balance (n° d'article dans la balance, ex : 12)" style="margin-top:8px;">
+                <small style="color:#666;font-size:12px;"><a href="/admin/produits/balance">Réglages des étiquettes de balance</a></small>
+            </div>
+            <div class="form-group">
+                <label><i class="bi bi-grid-3x3-gap"></i> Rayon / emplacement (inventaire tournant)</label>
+                <input type="text" name="rayon" maxlength="60" list="liste-rayons" placeholder="Ex : Rayon 3 - Boissons">
+                <datalist id="liste-rayons">{% for r in produits|map(attribute=19)|select|unique|sort %}<option value="{{ r }}">{% endfor %}</datalist>
+            </div>
+            <div class="form-group">
+                <label><i class="bi bi-rulers"></i> Unité de mesure</label>
+                <div style="display:flex; gap:8px;">
+                    <input type="number" name="valeur_unite" step="0.01" min="0" placeholder="Ex: 7" style="flex:1;">
+                    <select name="unite_id" style="flex:1.4;">
+                        <option value="">-- Aucune unité --</option>
+                        {% for unite in unites %}
+                        <option value="{{ unite[0] }}">{{ unite[2] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div style="font-size:11px; color:#888; margin-top:4px;">Ex: 7 + g = "7 g" — 1.5 + L = "1.5 L"</div>
+            </div>
+            <div class="form-group">
+                <label><i class="bi bi-folder2-open"></i> Catégorie</label>
+                <select name="categorie_id">
+                    <option value="">-- Aucune catégorie --</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat[0] }}">{{ cat[2] }} {{ cat[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn" style="background:#1e3c72;color:white;padding:11px 28px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">
+            <i class="bi bi-plus-lg"></i> Ajouter le produit
+        </button>
+    </form>
+</div>
+
+<!-- ══ SECTION LISTE ════════════════════════════════════════ -->
+<div class="card" style="margin-top:20px;">
+    <div class="table-header-actions">
+        <h2 class="card-title" style="margin:0;"><i class="bi bi-clipboard-check"></i> Liste des produits ({{ produits|length }})</h2>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <a href="/admin/produits?filtre=actifs{% if rupture_only %}&rupture=1{% endif %}" style="padding:6px 12px; border-radius:20px; font-size:12px; text-decoration:none; {% if filtre_actuel=='actifs' %}background:#1e3c72; color:white;{% else %}background:#f0f2f5; color:#333;{% endif %}">Actifs</a>
+            <a href="/admin/produits?filtre=inactifs{% if rupture_only %}&rupture=1{% endif %}" style="padding:6px 12px; border-radius:20px; font-size:12px; text-decoration:none; {% if filtre_actuel=='inactifs' %}background:#1e3c72; color:white;{% else %}background:#f0f2f5; color:#333;{% endif %}"><i class="bi bi-slash-circle"></i> Inactifs {% if nb_inactifs %}({{ nb_inactifs }}){% endif %}</a>
+            <a href="/admin/produits?filtre=tous{% if rupture_only %}&rupture=1{% endif %}" style="padding:6px 12px; border-radius:20px; font-size:12px; text-decoration:none; {% if filtre_actuel=='tous' %}background:#1e3c72; color:white;{% else %}background:#f0f2f5; color:#333;{% endif %}">Tous</a>
+            <span style="width:1px; height:20px; background:#e0e0e0; margin:0 2px;"></span>
+            {% if rupture_only %}
+            <a href="/admin/produits?filtre={{ filtre_actuel }}" style="padding:6px 12px; border-radius:20px; font-size:12px; text-decoration:none; background:#dc3545; color:white;"><i class="bi bi-circle-fill"></i> Rupture de stock <i class="bi bi-x-lg"></i></a>
+            {% else %}
+            <a href="/admin/produits?filtre={{ filtre_actuel }}&rupture=1" style="padding:6px 12px; border-radius:20px; font-size:12px; text-decoration:none; background:#f0f2f5; color:#333;"><i class="bi bi-circle-fill"></i> Rupture de stock {% if nb_ruptures %}({{ nb_ruptures }}){% endif %}</a>
+            {% endif %}
+        </div>
+        <button class="btn-select-all" onclick="toggleSelectAll()" id="btn-select-all">
+            <i class="bi bi-check-square-fill"></i> Tout sélectionner
+        </button>
+    </div>
+
+    <!-- ══ BARRE DE RECHERCHE ══ -->
+    <div class="search-bar">
+        <span class="search-icon"><i class="bi bi-search"></i></span>
+        <input type="text" id="searchInput" placeholder="Rechercher un produit par nom..." autocomplete="off">
+        <span class="result-count" id="resultCount"></span>
+        <button class="clear-search" id="clearSearch" onclick="clearSearch()"><i class="bi bi-x-lg"></i> Effacer</button>
+    </div>
+
+    <!-- Fenêtre de choix de suppression -->
+    <div id="modal-suppr" style="display:none; position:fixed; top:0; right:0; bottom:0; left:0; background:rgba(0,0,0,.6); z-index:10000; align-items:center; justify-content:center; padding:15px; overflow-y:auto;">
+        <form method="post" action="/admin/produits/supprimer_multiple" onsubmit="return validerSuppression()"
+              style="background:white; color:#222; border-radius:16px; padding:20px; width:100%; max-width:460px; max-height:92vh; overflow-y:auto; box-shadow:0 10px 40px rgba(0,0,0,.3);">
+            <div id="suppr-ids"></div>
+            <h3 style="margin:0 0 6px; color:#dc3545;"><i class="bi bi-trash"></i> Supprimer</h3>
+            <p id="suppr-libelle" style="margin:0 0 6px; font-weight:bold;"></p>
+
+            <label id="suppr-choix-produit" style="display:flex; gap:10px; align-items:flex-start; padding:12px; margin:10px 0; border:2px solid #1e3c72; background:#f2f6ff; border-radius:10px; cursor:pointer; font-size:13px; line-height:1.4;">
+                <input type="radio" name="mode" value="produit" id="suppr-mode-produit" checked onchange="majModeSuppression()" style="width:20px; height:20px; margin-top:2px; flex-shrink:0;">
+                <span><b>Seulement le produit</b><br>
+                    Ses ventes, entrées et pertes restent dans l'historique, les statistiques et la comptabilité. Récupérable depuis la corbeille.</span>
+            </label>
+            <label id="suppr-choix-tout" style="display:flex; gap:10px; align-items:flex-start; padding:12px; margin:10px 0; border:2px solid #e0e0e0; border-radius:10px; cursor:pointer; font-size:13px; line-height:1.4;">
+                <input type="radio" name="mode" value="tout" id="suppr-mode-tout" onchange="majModeSuppression()" style="width:20px; height:20px; margin-top:2px; flex-shrink:0;">
+                <span><b>Le produit et toutes ses données</b><br>
+                    Ses ventes, entrées et pertes sont effacées des listes et des statistiques. Mot de passe requis. Une copie reste dans la corbeille.</span>
+            </label>
+            <div id="suppr-mdp" style="display:none; margin-top:6px;">
+                <input type="password" name="admin_password" id="suppr-password" placeholder="Mot de passe admin" autocomplete="current-password"
+                       style="width:100%; padding:12px; border:2px solid #dc3545; border-radius:8px; box-sizing:border-box; font-size:16px;">
+            </div>
+            <p style="font-size:11px; color:#888; margin:10px 0 0;">Les ventes déjà archivées dans les Archives ne sont jamais effacées par cette action.</p>
+            <div style="display:flex; gap:10px; margin-top:14px;">
+                <button type="button" onclick="fermerModalSuppression()" style="flex:1; min-height:46px; border:none; border-radius:8px; background:#6c757d; color:white; font-size:15px; font-weight:bold; cursor:pointer;">Annuler</button>
+                <button type="submit" style="flex:1; min-height:46px; border:none; border-radius:8px; background:#dc3545; color:white; font-size:15px; font-weight:bold; cursor:pointer;">Confirmer</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Barre d'actions groupées -->
+    <div class="bulk-actions-bar" id="bulk-actions-bar">
+        <span class="bulk-count" id="bulk-count">0 produit(s) sélectionné(s)</span>
+        <div id="hidden-ids-container" style="display:none;"></div>
+        <button type="button" class="btn-bulk-delete"
+                onclick="ouvrirModalSuppression(Array.from(selectedIds), selectedIds.size + ' produit(s) sélectionné(s)')">
+            <i class="bi bi-trash"></i> Supprimer la sélection
+        </button>
+        <button class="btn-bulk-cancel" onclick="deselectionnerTout()"><i class="bi bi-x-lg"></i> Annuler</button>
+    </div>
+
+    <!-- ── VERSION DESKTOP ───────────────────── -->
+    <div class="produits-table-desktop">
+        <div class="table-container">
+            <table class="table" style="min-width:820px;">
+                <thead>
+                    <tr>
+                        <th class="checkbox-cell">
+                            <input type="checkbox" id="select-all-cb" onchange="selectAllChange(this)">
+                        </th>
+                        <th>Produit</th>
+                        <th>Catégorie</th>
+                        <th>Prix de vente</th>
+{% if peut_prix_achat %}                        <th>Prix d'achat</th>
+                        <th>Bénéfice / unité</th>{% endif %}
+                        <th>Stock</th>
+                        <th>Unité</th>
+                        <th>Stock min</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="produits-tbody">
+                    {% for p in produits %}
+                    <tr id="row-{{ p[0] }}" data-nom="{{ p[1]|lower }}" {% if p[14] == 0 %}style="opacity:0.55; background:#f8f9fa;"{% endif %}>
+                        <td class="checkbox-cell">
+                            <input type="checkbox" class="product-checkbox"
+                                   value="{{ p[0] }}" data-nom="{{ p[1] }}"
+                                   onchange="onCheckboxChange(this)">
+                        </td>
+                        <td><strong>{{ p[1] }}</strong>{% if p[14] == 0 %} <span style="background:#e2e3e5;color:#383d41;padding:2px 8px;border-radius:10px;font-size:10px;"><i class="bi bi-slash-circle"></i> Inactif</span>{% endif %}</td>
+                        <td>
+                            {% if p[8] %}
+                                <span class="unite-badge">{{ p[9] }} {{ p[8] }}</span>
+                            {% else %}
+                                <span style="color:#999; font-size:11px;">—</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ p[2] }} FCFA</td>
+{% if peut_prix_achat %}                        <td>{% if p[15] and p[15] > 0 %}{{ p[15]|float|round(2) }} FCFA{% else %}<span style="color:#999;font-size:11px;">—</span>{% endif %}</td>
+                        <td>{% if p[15] and p[15] > 0 %}{% set b = p[2] - p[15]|float %}<strong style="color:{% if b >= 0 %}#28a745{% else %}#dc3545{% endif %};">{{ b|round(0)|int }} FCFA</strong> <span style="color:#888;font-size:11px;">({{ (b / p[2] * 100)|round(0)|int if p[2] else 0 }}%)</span>{% else %}<span style="color:#999;font-size:11px;">—</span>{% endif %}</td>{% endif %}
+                        <td class="{% if p[3] <= p[4] %}badge-stock-bas{% else %}badge-stock-ok{% endif %}">
+                            {{ p[3]|qte }} {% if p[16] %}{{ p[5] or 'kg' }}{% else %}unités{% endif %}
+                        </td>
+                        <td>
+                            {% if p[5] %}
+                                <span class="unite-badge">{% if p[11] %}{{ p[11]|round(2) }} {% endif %}{{ p[5] }}</span>
+                            {% else %}
+                                <span style="color:#999; font-size:11px;">—</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ p[4] }}</td>
+                        <td>
+                            <!-- Modifier -->
+                            <button onclick="ouvrirModal({{ p[0] }}, '{{ p[1]|replace("'", "\\'") }}', {{ p[2] }}, {{ p[3] }}, {{ p[4] }}, {{ p[7] if p[7] is not none else 'null' }}, {{ p[10] if p[10] is not none else 'null' }}, {{ p[11] if p[11] is not none else 'null' }}, {{ p[12] }}, {{ p[15]|float }}, {{ p[16] }}, {{ p[17] }}, '{{ p[18] }}', '{{ p[19]|replace("'", "\\'") }}')"
+                                    style="background:#1e3c72;color:white;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px;">
+                                <i class="bi bi-pencil-square"></i> Modifier
+                            </button>
+                            <a href="/admin/produits/paliers/{{ p[0] }}"
+                               style="background:#28a745;color:white;padding:5px 10px;border-radius:6px;font-size:12px;text-decoration:none;margin-left:4px;">
+                                <i class="bi bi-cash-coin"></i> Paliers
+                            </a>
+                            {% if p[14] == 1 %}
+                            <a data-post="1" href="/admin/produits/desactiver/{{ p[0] }}"
+                               onclick="return confirm('Désactiver {{ p[1] }} ? Il n\'apparaîtra plus en vente, mais son historique reste intact.')"
+                               style="background:#6c757d;color:white;padding:5px 10px;border-radius:6px;font-size:12px;text-decoration:none;margin-left:4px;">
+                                <i class="bi bi-slash-circle"></i> Désactiver
+                            </a>
+                            {% else %}
+                            <a data-post="1" href="/admin/produits/activer/{{ p[0] }}"
+                               style="background:#17a2b8;color:white;padding:5px 10px;border-radius:6px;font-size:12px;text-decoration:none;margin-left:4px;">
+                                <i class="bi bi-check-circle-fill"></i> Réactiver
+                            </a>
+                            {% endif %}
+                            <!-- Supprimer seul -->
+                            <a data-post="1" href="/admin/produits/supprimer/{{ p[0] }}"
+                               onclick='return ouvrirModalSuppression([{{ p[0] }}], {{ p[1]|tojson }}, event)'
+                               style="background:#dc3545;color:white;padding:5px 10px;border-radius:6px;font-size:12px;text-decoration:none;margin-left:4px;">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ── VERSION MOBILE (cartes) ───────────── -->
+    <div class="produits-cards-mobile" id="produits-cards-mobile">
+        {% for p in produits %}
+        <div class="produit-card" id="card-{{ p[0] }}" data-nom="{{ p[1]|lower }}" {% if p[14] == 0 %}style="opacity:0.55; background:#f8f9fa;"{% endif %}>
+            <div class="card-header">
+                <input type="checkbox" class="product-checkbox"
+                       value="{{ p[0] }}" data-nom="{{ p[1] }}"
+                       onchange="onCheckboxChange(this)"
+                       style="width:20px;height:20px;accent-color:#dc3545;cursor:pointer;flex-shrink:0;">
+                <span class="card-nom">{{ p[1] }}</span>
+                {% if p[14] == 0 %}<span style="background:#e2e3e5;color:#383d41;padding:2px 8px;border-radius:10px;font-size:10px;"><i class="bi bi-slash-circle"></i> Inactif</span>{% endif %}
+            </div>
+            <div class="card-row">
+                <label>Catégorie</label>
+                <span>{% if p[8] %}{{ p[9] }} {{ p[8] }}{% else %}—{% endif %}</span>
+            </div>
+            <div class="card-row">
+                <label>Prix de vente</label>
+                <span>{{ p[2] }} FCFA</span>
+            </div>
+{% if peut_prix_achat %}            <div class="card-row">
+                <label>Prix d'achat</label>
+                <span>{% if p[15] and p[15] > 0 %}{{ p[15]|float|round(2) }} FCFA{% else %}—{% endif %}</span>
+            </div>
+            <div class="card-row">
+                <label>Bénéfice / unité</label>
+                <span>{% if p[15] and p[15] > 0 %}{% set b = p[2] - p[15]|float %}<strong style="color:{% if b >= 0 %}#28a745{% else %}#dc3545{% endif %};">{{ b|round(0)|int }} FCFA</strong> ({{ (b / p[2] * 100)|round(0)|int if p[2] else 0 }}%){% else %}—{% endif %}</span>
+            </div>{% endif %}
+            <div class="card-row">
+                <label>Stock actuel</label>
+                <span class="{% if p[3] <= p[4] %}badge-stock-bas{% else %}badge-stock-ok{% endif %}">
+                    {{ p[3]|qte }} unités
+                </span>
+            </div>
+            <div class="card-row">
+                <label>Unité</label>
+                <span>{% if p[5] %}{% if p[11] %}{{ p[11]|round(2) }} {% endif %}{{ p[5] }}{% else %}—{% endif %}</span>
+            </div>
+            <div class="card-row">
+                <label>Stock min</label>
+                <span>{{ p[4] }}</span>
+            </div>
+            <div class="card-actions">
+                <button class="card-btn-save"
+                        onclick="ouvrirModal({{ p[0] }}, '{{ p[1]|replace("'", "\\'") }}', {{ p[2] }}, {{ p[3] }}, {{ p[4] }}, {{ p[7] if p[7] is not none else 'null' }}, {{ p[10] if p[10] is not none else 'null' }}, {{ p[11] if p[11] is not none else 'null' }}, {{ p[12] }}, {{ p[15]|float }}, {{ p[16] }}, {{ p[17] }}, '{{ p[18] }}', '{{ p[19]|replace("'", "\\'") }}')">
+                    <i class="bi bi-pencil-square"></i> Modifier
+                </button>
+                <a href="/admin/produits/paliers/{{ p[0] }}" class="card-btn-save" style="background:#28a745; text-decoration:none; text-align:center;"><i class="bi bi-cash-coin"></i> Paliers</a>
+                {% if p[14] == 1 %}
+                <a data-post="1" href="/admin/produits/desactiver/{{ p[0] }}"
+                   onclick="return confirm('Désactiver {{ p[1] }} ? Il n\'apparaîtra plus en vente, mais son historique reste intact.')"
+                   class="card-btn-save" style="background:#6c757d; text-decoration:none; text-align:center;"><i class="bi bi-slash-circle"></i> Désactiver</a>
+                {% else %}
+                <a data-post="1" href="/admin/produits/activer/{{ p[0] }}"
+                   class="card-btn-save" style="background:#17a2b8; text-decoration:none; text-align:center;"><i class="bi bi-check-circle-fill"></i> Réactiver</a>
+                {% endif %}
+                <a data-post="1" href="/admin/produits/supprimer/{{ p[0] }}"
+                   onclick='return ouvrirModalSuppression([{{ p[0] }}], {{ p[1]|tojson }}, event)'
+                   class="card-btn-delete"><i class="bi bi-trash"></i></a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="nav-links">
+    <a href="/dashboard"><i class="bi bi-arrow-left"></i> Retour au Dashboard</a>
+    <a href="/admin/unites"><i class="bi bi-rulers"></i> Gérer les unités de mesure</a>
+    <a href="/admin/categories"><i class="bi bi-folder2-open"></i> Gérer les catégories</a>
+    <a href="/admin/produits/import"><i class="bi bi-file-earmark-spreadsheet"></i> Importer depuis Excel</a>
+    <a href="/admin/produits/etiquettes"><i class="bi bi-upc-scan"></i> Étiquettes et codes-barres</a>
+    <a href="/admin/produits/balance"><i class="bi bi-speedometer2"></i> Réglages balance</a>
+    <a href="/admin/produits/corbeille"><i class="bi bi-trash"></i> Corbeille des produits supprimés</a>
+</div>
+
+<!-- ══ MODAL MODIFICATION ════════════════════════════════════ -->
+<div id="modal-modifier" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:flex-start;justify-content:center;padding:15px;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+    <div style="background:white;border-radius:14px;padding:24px;width:100%;max-width:420px;box-sizing:border-box;margin:auto;">
+        <h3 style="margin:0 0 18px;color:#1e3c72;"><i class="bi bi-pencil-square"></i> Modifier le produit</h3>
+        <form method="post" id="form-modifier">
+            <div class="form-group" style="margin-bottom:12px;">
+                <label>Nom</label>
+                <input type="text" name="nom" id="modal-nom" required style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;box-sizing:border-box;">
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+                <label>Prix (FCFA)</label>
+                <input type="number" name="prix" id="modal-prix" min="0" required style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;box-sizing:border-box;">
+{% if peut_prix_achat %}                <label style="font-size:13px;color:#555;margin-top:8px;display:block;">Prix d'achat d'UNE unité (FCFA) — pas le prix du pack ; laisser vide pour ne pas changer</label>
+                <input type="number" name="prix_achat" id="modal-prix-achat" min="0" step="0.01" placeholder="Prix d'achat moyen" style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;box-sizing:border-box;">{% endif %}
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+                <label><i class="bi bi-bar-chart-line"></i> Stock actuel</label>
+                <input type="number" name="stock" id="modal-stock" min="0" step="0.01" required style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;box-sizing:border-box;">
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+                <label style="display:flex; align-items:center; gap:8px; font-weight:normal;">
+                    <input type="checkbox" name="vente_fractionnable" id="modal-fractionnable" style="width:18px; height:18px;">
+                    <i class="bi bi-box-seam"></i><i class="bi bi-calculator"></i> Autoriser la vente en 1/2, 1/4... (carton, pack)
+                </label>
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+                <label style="display:flex; align-items:center; gap:8px; font-weight:normal;">
+                    <input type="checkbox" name="vendu_au_poids" id="modal-poids" style="width:18px; height:18px;">
+                    <i class="bi bi-speedometer2"></i> Vendu au poids — le prix est le prix d'un kilo
+                </label>
+                <label style="display:flex; align-items:center; gap:8px; font-weight:normal; margin-top:8px;">
+                    <input type="checkbox" name="prix_variable" id="modal-prix-variable" style="width:18px; height:18px;">
+                    <i class="bi bi-tag"></i> Prix variable (modifiable à la vente)
+                </label>
+                <input type="text" name="code_balance" id="modal-code-balance" inputmode="numeric" placeholder="Code balance (n° d'article dans la balance)" style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;box-sizing:border-box;margin-top:8px;">
+                <input type="text" name="rayon" id="modal-rayon" maxlength="60" list="liste-rayons" placeholder="Rayon / emplacement (inventaire tournant)" style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;box-sizing:border-box;margin-top:8px;">
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+                <label><i class="bi bi-rulers"></i> Unité de mesure</label>
+                <div style="display:flex; gap:8px;">
+                    <input type="number" name="valeur_unite" id="modal-valeur-unite" step="0.01" min="0" placeholder="Ex: 7" style="flex:1;padding:10px;border:2px solid #e0e0e0;border-radius:8px;box-sizing:border-box;">
+                    <select name="unite_id" id="modal-unite" style="flex:1.4;padding:10px;border:2px solid #e0e0e0;border-radius:8px;box-sizing:border-box;">
+                        <option value="">-- Aucune unité --</option>
+                        {% for unite in unites %}
+                        <option value="{{ unite[0] }}">{{ unite[2] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+                <label><i class="bi bi-folder2-open"></i> Catégorie</label>
+                <select name="categorie_id" id="modal-categorie" style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;box-sizing:border-box;">
+                    <option value="">-- Aucune catégorie --</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat[0] }}">{{ cat[2] }} {{ cat[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:20px;">
+                <label>Stock minimum</label>
+                <input type="number" name="stock_min" id="modal-stock-min" min="0" style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;box-sizing:border-box;">
+            </div>
+            <div class="form-group" style="margin-bottom:20px;">
+                <label style="color:#dc3545;"><i class="bi bi-lock-fill"></i> Mot de passe admin (confirmation)</label>
+                <input type="password" name="admin_password" required autocomplete="current-password" placeholder="Confirmez votre mot de passe" style="width:100%;padding:10px;border:2px solid #dc3545;border-radius:8px;box-sizing:border-box;">
+            </div>
+            <div style="display:flex;gap:10px;">
+                <button type="submit" style="flex:1;background:#28a745;color:white;border:none;padding:11px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">
+                    <i class="bi bi-save"></i> Enregistrer
+                </button>
+                <button type="button" onclick="fermerModal()" style="background:#6c757d;color:white;border:none;padding:11px 18px;border-radius:8px;cursor:pointer;">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// ── Sélection des produits ─────────────────────
+let selectedIds = new Set();
+
+function onCheckboxChange(cb) {
+    const id  = cb.value;
+    const nom = cb.dataset.nom;
+    if (cb.checked) {
+        selectedIds.add(id);
+        const row  = document.getElementById('row-' + id);
+        const card = document.getElementById('card-' + id);
+        if (row)  row.classList.add('selected-row');
+        if (card) card.classList.add('selected-card');
+    } else {
+        selectedIds.delete(id);
+        const row  = document.getElementById('row-' + id);
+        const card = document.getElementById('card-' + id);
+        if (row)  row.classList.remove('selected-row');
+        if (card) card.classList.remove('selected-card');
+        const cbAll = document.getElementById('select-all-cb');
+        if (cbAll) cbAll.checked = false;
+    }
+    updateBulkBar();
+}
+
+function updateBulkBar() {
+    const bar   = document.getElementById('bulk-actions-bar');
+    const count = document.getElementById('bulk-count');
+    const container = document.getElementById('hidden-ids-container');
+    const n = selectedIds.size;
+
+    if (n > 0) {
+        bar.classList.add('visible');
+        count.textContent = n + ' produit(s) sélectionné(s)';
+        container.innerHTML = '';
+        selectedIds.forEach(id => {
+            const input = document.createElement('input');
+            input.type  = 'hidden';
+            input.name  = 'produit_ids';
+            input.value = id;
+            container.appendChild(input);
+        });
+    } else {
+        bar.classList.remove('visible');
+    }
+}
+
+function toggleSelectAll() {
+    const checkboxes = document.querySelectorAll('.product-checkbox');
+    const tousCoches = selectedIds.size === checkboxes.length;
+    checkboxes.forEach(cb => {
+        cb.checked = !tousCoches;
+        onCheckboxChange(cb);
+    });
+    const cbAll = document.getElementById('select-all-cb');
+    if (cbAll) cbAll.checked = !tousCoches;
+}
+
+function selectAllChange(masterCb) {
+    document.querySelectorAll('.product-checkbox').forEach(cb => {
+        cb.checked = masterCb.checked;
+        onCheckboxChange(cb);
+    });
+}
+
+function deselectionnerTout() {
+    document.querySelectorAll('.product-checkbox').forEach(cb => {
+        cb.checked = false;
+    });
+    const cbAll = document.getElementById('select-all-cb');
+    if (cbAll) cbAll.checked = false;
+    selectedIds.clear();
+    updateBulkBar();
+    document.querySelectorAll('.selected-row').forEach(r  => r.classList.remove('selected-row'));
+    document.querySelectorAll('.selected-card').forEach(c => c.classList.remove('selected-card'));
+}
+
+// La fenêtre de choix est placée directement sous <body> pour toujours s'afficher au premier plan
+document.body.appendChild(document.getElementById('modal-suppr'));
+
+function ouvrirModalSuppression(ids, libelle, evt) {
+    if (evt) evt.preventDefault();
+    const conteneur = document.getElementById('suppr-ids');
+    conteneur.innerHTML = '';
+    ids.forEach(id => {
+        const input = document.createElement('input');
+        input.type = 'hidden'; input.name = 'produit_ids'; input.value = id;
+        conteneur.appendChild(input);
+    });
+    document.getElementById('suppr-libelle').textContent = libelle;
+    document.getElementById('suppr-mode-produit').checked = true;
+    document.getElementById('suppr-password').value = '';
+    majModeSuppression();
+    document.getElementById('modal-suppr').style.display = 'flex';
+    return false;
+}
+
+function fermerModalSuppression() {
+    document.getElementById('modal-suppr').style.display = 'none';
+}
+
+function majModeSuppression() {
+    const tout = document.getElementById('suppr-mode-tout').checked;
+    document.getElementById('suppr-mdp').style.display = tout ? 'block' : 'none';
+    const cp = document.getElementById('suppr-choix-produit'), ct = document.getElementById('suppr-choix-tout');
+    cp.style.borderColor = tout ? '#e0e0e0' : '#1e3c72';
+    cp.style.background  = tout ? 'transparent' : '#f2f6ff';
+    ct.style.borderColor = tout ? '#dc3545' : '#e0e0e0';
+    ct.style.background  = tout ? '#fff5f5' : 'transparent';
+}
+
+function validerSuppression() {
+    const tout = document.getElementById('suppr-mode-tout').checked;
+    const n = document.querySelectorAll('#suppr-ids input').length;
+    if (tout) {
+        if (!document.getElementById('suppr-password').value) {
+            alert('Le mot de passe admin est requis pour tout supprimer.');
+            return false;
+        }
+        return confirm('SUPPRESSION TOTALE : ' + n + ' produit(s) et toutes leurs ventes, entrées et pertes seront effacés.\nUne copie reste dans la corbeille. Confirmer ?');
+    }
+    return confirm('Supprimer ' + n + ' produit(s) ?\nLeur historique (ventes, entrées, pertes) sera conservé.');
+}
+
+// ── Aperçu du bénéfice (formulaire d'ajout) ───
+(function () {
+    var pa = document.getElementById('ajout-prix-achat');
+    if (!pa) return;                       // prix d'achat masqués (pas de permission)
+    var pv = pa.form.querySelector('input[name="prix"]');
+    var out = document.getElementById('ajout-benefice');
+    function maj() {
+        var v = parseFloat(pv.value), a = parseFloat(pa.value);
+        if (isNaN(v) || isNaN(a) || a <= 0) { out.textContent = ''; return; }
+        var b = v - a;
+        out.textContent = 'Bénéfice : ' + Math.round(b) + ' FCFA par unité' + (v ? ' (' + Math.round(b / v * 100) + '%)' : '');
+        out.style.color = b >= 0 ? '#28a745' : '#dc3545';
+    }
+    pv.addEventListener('input', maj); pa.addEventListener('input', maj);
+})();
+
+// ── Modal modification ─────────────────────────
+function ouvrirModal(id, nom, prix, stock, stockMin, uniteId, categorieId, valeurUnite, venteFractionnable, prixAchat, venteAuPoids, prixVariable, codeBalance, rayon) {
+    document.getElementById('form-modifier').action = '/admin/produits/modifier/' + id;
+    document.getElementById('modal-nom').value      = nom;
+    document.getElementById('modal-prix').value     = prix;
+    var champPa = document.getElementById('modal-prix-achat');
+    if (champPa) champPa.value = (prixAchat && prixAchat > 0) ? prixAchat : '';
+    document.getElementById('modal-stock').value    = stock;
+    document.getElementById('modal-stock-min').value = stockMin;
+    document.getElementById('modal-unite').value    = (uniteId === null || uniteId === undefined) ? '' : uniteId;
+    document.getElementById('modal-categorie').value = (categorieId === null || categorieId === undefined) ? '' : categorieId;
+    document.getElementById('modal-valeur-unite').value = (valeurUnite === null || valeurUnite === undefined) ? '' : valeurUnite;
+    document.getElementById('modal-fractionnable').checked = !!venteFractionnable;
+    document.getElementById('modal-poids').checked = !!venteAuPoids;
+    document.getElementById('modal-prix-variable').checked = !!prixVariable;
+    document.getElementById('modal-code-balance').value = codeBalance || '';
+    document.getElementById('modal-rayon').value = rayon || '';
+    document.querySelector('#form-modifier input[name="admin_password"]').value = '';
+    document.getElementById('modal-modifier').style.display = 'flex';
+}
+
+function fermerModal() {
+    document.getElementById('modal-modifier').style.display = 'none';
+    document.querySelector('#form-modifier input[name="admin_password"]').value = '';
+}
+
+document.getElementById('modal-modifier').addEventListener('click', function(e) {
+    if (e.target === this) fermerModal();
+});
+
+// ── RECHERCHE EN TEMPS RÉEL ──────────────────
+const searchInput = document.getElementById('searchInput');
+const clearBtn = document.getElementById('clearSearch');
+const resultCount = document.getElementById('resultCount');
+
+function normalizeAccents(str) {
+    return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function filterProducts() {
+    const searchTerm = normalizeAccents(searchInput.value.toLowerCase().trim());
+    let visibleCount = 0;
+    
+    // Filtrer les lignes du tableau desktop
+    document.querySelectorAll('#produits-tbody tr').forEach(row => {
+        const nom = normalizeAccents(row.getAttribute('data-nom') || '');
+        if (searchTerm === '' || nom.includes(searchTerm)) {
+            row.classList.remove('produit-hidden');
+            visibleCount++;
+        } else {
+            row.classList.add('produit-hidden');
+        }
+    });
+    
+    // Filtrer les cartes mobile
+    document.querySelectorAll('#produits-cards-mobile .produit-card').forEach(card => {
+        const nom = normalizeAccents(card.getAttribute('data-nom') || '');
+        if (searchTerm === '' || nom.includes(searchTerm)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+    
+    // Mettre à jour le compteur
+    const total = document.querySelectorAll('#produits-tbody tr').length;
+    if (searchTerm === '') {
+        resultCount.textContent = `${total} produits`;
+        clearBtn.classList.remove('visible');
+    } else {
+        resultCount.textContent = `${visibleCount} résultat(s) sur ${total}`;
+        clearBtn.classList.add('visible');
+    }
+}
+
+function clearSearch() {
+    searchInput.value = '';
+    filterProducts();
+    searchInput.focus();
+}
+
+// Recherche en temps réel
+searchInput.addEventListener('input', filterProducts);
+
+// Recherche avec la touche Escape
+searchInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        clearSearch();
+    }
+});
+
+// Initialiser le compteur
+document.addEventListener('DOMContentLoaded', function() {
+    filterProducts();
+});
+</script>
+<script>
+(function () {   // arrivée depuis « Ventes manquées » : /admin/produits?nom=… préremplit le formulaire d'ajout
+    var nom = new URLSearchParams(window.location.search).get('nom');
+    if (!nom) return;
+    var champ = document.querySelector('form[action*="ajouter"] input[name="nom"]') || document.querySelector('input[name="nom"]');
+    if (champ) { champ.value = nom; champ.scrollIntoView({ block: 'center' }); champ.focus(); }
+})();
+</script>
+{% endblock %}
